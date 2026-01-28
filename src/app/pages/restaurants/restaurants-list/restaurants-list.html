@@ -1,0 +1,22 @@
+<h2>Restaurants</h2>
+
+<div class="grid">
+  <mat-card class="card" *ngFor="let r of restaurants">
+    <mat-card-header>
+      <mat-card-title>{{ r.name }}</mat-card-title>
+      <mat-card-subtitle>{{ r.city }} • {{ r.category }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <img mat-card-image [src]="r.imageUrl" alt="image restaurant" />
+
+    <mat-card-content>
+      <p>{{ r.address }}</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" [routerLink]="['/restaurants', r.id]">
+        Voir menu
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

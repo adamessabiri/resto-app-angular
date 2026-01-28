@@ -1,0 +1,35 @@
+<h2>Panier</h2>
+
+<ng-container *ngIf="items.length > 0; else empty">
+  <mat-card style="margin-bottom: 16px;" *ngFor="let it of items">
+    <mat-card-content>
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+        <div>
+          <div style="font-weight:600;">{{ it.name }}</div>
+          <div style="opacity:.7;">{{ it.price | number:'1.2-2' }} $ CA</div>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button mat-stroked-button (click)="cart.dec(it.restaurantId, it.dishId)">-</button>
+          <div style="min-width:24px; text-align:center;">{{ it.qty }}</div>
+          <button mat-stroked-button (click)="cart.inc(it.restaurantId, it.dishId)">+</button>
+          <button mat-button (click)="cart.remove(it.restaurantId, it.dishId)">Supprimer</button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-content style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:18px; font-weight:600;">
+        Total: {{ total() | number:'1.2-2' }} $ CA
+      </div>
+      <button mat-raised-button color="primary">Commander</button>
+      <button mat-button (click)="cart.clear()">Vider</button>
+    </mat-card-content>
+  </mat-card>
+</ng-container>
+
+<ng-template #empty>
+  <p>Panier vide.</p>
+</ng-template>
